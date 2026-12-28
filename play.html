@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>PulseLink Dance · 节拍练习</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#070d18;color:#eff7ff;font-family:"Segoe UI","Microsoft YaHei",sans-serif}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#10243a,transparent 70%);min-height:100vh}main{width:min(1240px,96vw);margin:auto;padding:18px 0 16px}header,.bar,.row,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 4px 18px}h1{font:900 clamp(21px,3.2vw,34px)/1.1 system-ui;letter-spacing:-1.4px;margin:0}h1 b{color:#71edd8}.brand{display:flex;align-items:center;gap:10px}svg{width:44px}button,select{cursor:pointer;appearance:none;border:1px solid #2c415a;border-radius:10px;background:#132237;color:#dceafc;line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;padding:12px 18px}button:hover,select:hover{background:#21374f}button:focus-visible,select:focus-visible{outline:3px solid #ffc068;outline-offset:2px}button:disabled,select:disabled{opacity:.52;cursor:default}button[aria-pressed=true]{border-color:#61e0cd;color:#7af7df;background:#123b40}#start{background:#77f1d8;color:#042025;border:0;min-width:144px;font-size:16px;box-shadow:0 4px #328473}#start:hover{background:#a5ffe8}#start:active{transform:translateY(2px)}.box{background:#070c17;border:1px solid #29435f;border-radius:15px;overflow:hidden;box-shadow:0 12px 42px #0003}.bar{padding:13px 22px;background:#112039;border-bottom:1px solid #182c43}.muted,footer{color:#9ab3cd;font-size:14px}.chip{font-size:12px;letter-spacing:2px;color:#86afa9;font-weight:700}#score{font:700 26px/1 monospace;letter-spacing:1px}#combo{color:#75efd6;min-width:70px;text-align:right;font-weight:700}.stage{position:relative;height:clamp(340px,calc(100dvh - 280px),690px);touch-action:none;user-select:none}canvas{width:100%;height:100%;display:block}.hint,.feedback{position:absolute;left:0;width:100%;pointer-events:none;text-align:center}.hint{top:4%;color:#c5e5f4;letter-spacing:1px;font-size:clamp(13px,1.5vw,17px)}.feedback{top:15%;font:900 clamp(22px,3.8vw,45px)/1.1 system-ui;letter-spacing:1px;text-shadow:0 2px 14px #0009}.track{height:5px;background:#1e3047}.track div{height:100%;width:0;background:#74f9db}.controls{padding:18px 0;flex-wrap:wrap}.levels{display:flex;gap:5px}.levels button{padding:12px 17px}.sel{position:relative}.sel:after{content:"⌄";position:absolute;right:14px;top:8px;pointer-events:none;color:#8ab0cc}select{padding-right:35px}footer{border-top:1px solid #20334a;padding:13px 2px;flex-wrap:wrap}a{color:#8ee9db}.status{color:#9de9da}.time{font:600 16px monospace;color:#fae0aa}.modal{position:absolute;inset:0;display:grid;place-content:center;background:#030b17c9;backdrop-filter:blur(6px);text-align:center}.modal[hidden]{display:none}.modal article{border:1px solid #324763;border-radius:18px;background:#0d1a2e;padding:24px 38px;min-width:min(90vw,325px)}h2{margin:0 0 12px}#report{white-space:pre-line;line-height:1.9;margin:10px 0 16px}.modal button{background:#72edd5;color:#072734}#restart{font-size:17px}.row{flex-wrap:wrap}.keys{font-size:13px;margin-top:4px}.modal #back{background:#1c3144;color:#d2e6fe}#color{padding:0;width:24px;height:24px;border:none;background:none;cursor:pointer}#color::-webkit-color-swatch{border:1px solid #aec6da;border-radius:6px}
+@media(max-width:760px){main{padding-top:12px}header{margin-bottom:13px}.bar{padding:12px}.bar .row{gap:7px}#score{font-size:20px}.chip{display:none}.row{gap:8px}.stage{height:clamp(310px,calc(100dvh - 295px),620px)}.controls{gap:10px;padding:13px 0}.controls>.row{width:100%;justify-content:center}.controls>.row:last-child{justify-content:space-between}button,select,.levels button{padding:10px;font-size:14px}select{padding-right:25px}.levels button{padding:10px 9px}.muted,footer{font-size:12px}#start{min-width:135px}.hint{letter-spacing:0}footer{gap:6px}#combo{min-width:46px;font-size:13px}.brand{gap:5px}svg{width:30px}.time{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 48 38" fill="none" aria-hidden="true"><path d="M2 19h9L18 6l9 26 7-19 4 6h8" stroke="#74f9dc" stroke-width="4" stroke-linejoin="round"/></svg><h1>PulseLink <b>Dance</b></h1></div>
+  <div class="row"><span class="chip">PRACTICE ROOM</span><label class="row muted">角色颜色 <input type="color" value="#9cdaec" id="color"></label><button id="sound" aria-pressed="true">节拍音 · 开</button></div>
+</header>
+<section class="box">
+  <div class="bar">
+    <div class="row"><strong id="title">初见</strong><span class="muted" id="tempo"></span></div>
+    <div class="row"><span class="time" id="clock">0:32</span><span id="score">000000</span><span id="combo">0 连击</span></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="跟随高亮手环，在光圈收拢时沿箭头方向划动"></canvas>
+    <div class="hint" id="hint">看发光腕环，沿箭头方向划动</div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="modal" id="modal" hidden><article><h2 id="heading"></h2><div id="report"></div><button id="again">继续</button> <button id="back">换练习</button></article></div>
+  </div>
+  <div class="track"><div id="progress"></div></div>
+</section>
+<div class="controls">
+  <div class="row">
+    <div class="sel"><select id="song" aria-label="选择练习"><option>初见 · 四向</option><option>环游 · 八向</option><option>棱镜 · 交错</option></select></div>
+    <div class="levels" aria-label="难度"><button>简单</button><button>中等</button><button>困难</button></div>
+  </div>
+  <div class="row"><span class="muted" id="count"></span><button id="restart" aria-label="重开">↻ 重开</button><button id="start">▶ 开始练习</button></div>
+</div>
+<footer><span>触控板单指划动 · 触屏滑动 · 方向键 / WASD · 空格暂停</span><span>浏览器练习版　<a href="https://github.com/GavinQZhang/PulseLink-Dance" target="_blank" rel="noopener">Unity 完整源码 ↗</a></span></footer>
+</main>
+<script>
+'use strict';
+// Identical timing, directions and nested difficulty to generate_practice.py.
+const patterns = [[90,[0,2,4,6,2,0,6,4]],[100,[1,2,3,4,5,6,7,0]],[120,[0,3,6,1,4,7,2,5]]];
+function chartFor(song,level){
+  const [bpm,dirs]=patterns[song],beat=60/bpm;
+  const moves=Array.from({length:22},(_,i)=>{
+    const a=dirs[i%dirs.length]*Math.PI/4;
+    return {time:(4+2*i)*beat,x:+Math.cos(a).toFixed(7),y:+Math.sin(a).toFixed(7)};
+  });
+  return {bpm,beat,duration:beat*48,moves,notes:moves.filter((_,i)=>i%[4,2,1][level]===0)};
+}
+function grade(n,t,x,y){
+  if(!n||![t,x,y].every(Number.isFinite)||Math.hypot(x,y)<.01)return -1;
+  const dot=(x*n.x+y*n.y)/Math.hypot(x,y),dt=Math.abs(t-n.time);
+  if(dot<=0||dt>.3001)return -1;
+  return dt<=.1501&&dot>=Math.cos(25.001*Math.PI/180)?0:dt<=.2201&&dot>=Math.cos(40.001*Math.PI/180)?1:2;
+}
+// End of testable rules
+const $=id=>document.getElementById(id), canvas=$('scene'), ctx=canvas.getContext('2d');
+const buttons=[...document.querySelectorAll('.levels button')],pi=Math.PI;
+let phase='idle',level=1,chart,audio,offset=0,held=0,index=0,points=0,combo=0,best=0,
+    results=[0,0,0,0],lastBeat=-1,feedbackUntil=-1,showSound=true;
+function configure(){
+  chart=chartFor($('song').selectedIndex,level);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===level));
+  $('title').textContent=$('song').selectedOptions[0].text.split(' ')[0];
+  $('tempo').textContent=chart.bpm+' BPM';
+  $('count').textContent=chart.notes.length+' 个动作';
+  reset();
+}
+function reset(){
+  points=combo=best=index=0;results.fill(0);held=0;lastBeat=-1;feedbackUntil=-1;
+  phase='idle';$('feedback').textContent='';$('modal').hidden=true;syncHUD();
+}
+function syncHUD(){
+  $('score').textContent=String(points).padStart(6,'0');$('combo').textContent=combo+' 连击';
+  const active=phase==='play'||phase==='paused';
+  buttons.forEach(b=>b.disabled=active);$('song').disabled=active;
+  $('start').textContent=phase==='play'?'Ⅱ 暂停':phase==='paused'?'▶ 继续':phase==='done'?'▶ 再跳一次':'▶ 开始练习';
+  $('restart').disabled=phase==='idle';
+  $('hint').textContent=active?'光圈收拢时，沿箭头方向划动':'看发光腕环，沿箭头方向划动';
+}
+function clock(){return phase==='play'?audio.currentTime-offset:held}
+function begin(){
+  audio??=new AudioContext();audio.resume();
+  if(phase!=='paused'){reset();held=-3*chart.beat;lastBeat=-4}
+  offset=audio.currentTime-held;phase='play';$('modal').hidden=true;clearStroke();syncHUD();
+}
+function pause(done=false){
+  if(phase!=='play')return;
+  held=done?chart.duration:clock();phase=done?'done':'paused';clearStroke();syncHUD();
+  $('heading').textContent=done?'练习完成':'已暂停';
+  $('report').textContent=(done?Math.round(points/(chart.notes.length*10))+' 分 · ':'')+
+    '命中 '+(index-results[3])+' / '+chart.notes.length+' · 最长 '+best+' 连击\nPerfect '+results[0]+'　Great '+results[1]+'\nGood '+results[2]+'　Miss '+results[3];
+  $('again').textContent=done?'再跳一次':'继续';$('modal').hidden=false;
+}
+function toggle(){if(phase==='play')pause();else begin()}
+$('back').onclick=reset;
+$('start').onclick=toggle;$('again').onclick=begin;
+$('restart').onclick=()=>{reset();begin()};
+$('song').onchange=configure;
+buttons.forEach((b,i)=>b.onclick=()=>{level=i;configure()});
+$('sound').onclick=()=>{showSound=!showSound;$('sound').textContent='节拍音 · '+(showSound?'开':'关');$('sound').setAttribute('aria-pressed',showSound)};
+function clickSound(hit){
+  if(!showSound||!audio)return;
+  const now=audio.currentTime,osc=audio.createOscillator(),g=audio.createGain();
+  osc.type='sine';osc.frequency.value=hit?1200:790;osc.connect(g);g.connect(audio.destination);
+  g.gain.setValueAtTime(hit ? .18 : .10,now);g.gain.exponentialRampToValueAtTime(.0001,now+.052);
+  osc.start(now);osc.stop(now+.055);
+}
+function resolve(g,t){
+  results[g]++;index++;points+=[1000,750,400,0][g];combo=g===3?0:combo+1;best=Math.max(best,combo);
+  $('feedback').textContent=['PERFECT +1000','GREAT +750','GOOD +400','MISS'][g];
+  $('feedback').style.color=['#ffda83','#89ffee','#88cafc','#f99ca9'][g];
+  feedbackUntil=t+.53;if(g!==3)clickSound(true);syncHUD();
+}
+function attempt(x,y){
+  if(phase!=='play')return;
+  const t=clock(),g=grade(chart.notes[index],t,x,y);
+  if(g>=0)resolve(g,t);
+}
+let sx=0,sy=0,path=0,last=-999,latch=false,lastInput=-999,touch=null;
+function clearStroke(){sx=sy=path=0;latch=false;touch=null;last=-999}
+function stroke(dx,dy){
+  const t=performance.now();if(phase!=='play'||!(dx||dy))return;
+  if(t-last>100){sx=sy=path=0;latch=false}last=t;
+  if(latch)return;
+  sx+=dx;sy+=dy;path+=Math.hypot(dx,dy);
+  if(Math.hypot(sx,sy)>=18&&Math.hypot(sx,sy)/path>=.78&&t-lastInput>=250){
+    attempt(sx,sy);latch=true;lastInput=t;
+  }
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'&&e.isPrimary){clearStroke();touch=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+});
+window.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse')stroke(e.movementX,-e.movementY);
+  else if(touch&&e.isPrimary){stroke(e.clientX-touch[0],touch[1]-e.clientY);touch=[e.clientX,e.clientY]}
+});
+window.addEventListener('pointerup',clearStroke);window.addEventListener('pointercancel',clearStroke);
+const dirs={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1],KeyA:[-1,0],KeyD:[1,0],KeyW:[0,1],KeyS:[0,-1]};
+window.addEventListener('keydown',e=>{
+  if(e.repeat||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(e.code==='Space'||e.code==='Escape'){e.preventDefault();if(e.code==='Space'||phase==='paused'||phase==='play')toggle()}
+  else if(dirs[e.code]){e.preventDefault();attempt(...dirs[e.code])}
+});
+window.addEventListener('blur',()=>pause());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+// Articulated two-link arms and legs, in stage units. Screen Y points down.
+const c=ctx;
+function oval(x,y,w,h,fill,stroke,sw=1){
+  c.beginPath();c.ellipse(x,y,w,h,0,0,2*pi);
+  if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=sw;c.stroke()}
+}
+function line(a,b,w,col){
+  c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=w;c.strokeStyle=col;c.lineCap='round';c.stroke()
+}
+function paint(x,y,w,color){
+  const g=c.createLinearGradient(x-w,y,x+w,y+w*.2);
+  g.addColorStop(0,'#5088a3');g.addColorStop(.25,color);g.addColorStop(.63,color);g.addColorStop(1,'#45718b');return g
+}
+function link(a,b,w,color){
+  line(a,b,w+3,'#1b344b');line(a,b,w,paint((a[0]+b[0])/2,a[1],w,color));
+  line([a[0]-w*.21,a[1]],[b[0]-w*.21,b[1]],w*.12,'#efffff42')
+}
+function chain(a,b,l,r,side,width,color){
+  const vx=b[0]-a[0],vy=b[1]-a[1],d=Math.hypot(vx,vy),
+        u=(l*l-r*r+d*d)/(2*d),h=Math.sqrt(Math.max(0,l*l-u*u))*side;
+  const joint=[a[0]+(u*vx-h*vy)/d,a[1]+(u*vy+h*vx)/d];
+  link(a,joint,width,color);link(joint,b,width*.84,color);
+  oval(...joint,width*.52,width*.52,'#1f3952',color,2);
+  oval(...joint,width*.25,width*.25,'#46748c')
+}
+function paintStage(t,w,h){
+  const gradient=c.createRadialGradient(0,-20,5,0,0,w*.62);
+  gradient.addColorStop(0,'#10263b');gradient.addColorStop(1,'#060b15');
+  c.fillStyle=gradient;c.fillRect(-w/2,-h/2,w,h);
+  for(let i=0;i<104;i++){
+    c.fillStyle=i%4?'#6098bc37':'#75fad74a';
+    c.fillRect((i*.618%1-.5)*w,((.91+i*.31415+t*.015)%1-.5)*h,2.1,2.1)
+  }
+  const pulse=(1+Math.cos(2*pi*t/chart.beat))*.5;
+  for(let i=-17;i<=17;i++){
+    const amp=23+(32+48*pulse)*(.55+.45*Math.sin(i*11.24+t*3));
+    c.fillStyle='rgba(62,126,157,'+(.09+.07*pulse)+')';
+    c.fillRect(i*w/36-3,115-amp,6,amp);
+  }
+  for(let i=0;i<3;i++)oval(0,158,143+i*79,16+i*13,i===2?null:'#0b1727','#264258',2.5);
+  oval(0,158,107+5*pulse,8,'#060b14');
+  if(combo>=5){c.shadowColor='#63f4d3';c.shadowBlur=25;oval(0,158,222,29,null,'#56e8be',2);c.shadowBlur=0}
+}
+function dancer(t,n){
+  const beat=chart.beat,angle=pi*t/beat,body=$('color').value;
+  const x=8*Math.sin(angle),y=2+2.4*Math.cos(2*angle);
+  const nearest=chart.moves.reduce((a,b)=>Math.abs(a.time-t)<Math.abs(b.time-t)?a:b);
+  let d=(t-nearest.time)/.4,travel=Math.abs(d)<1?32*Math.sin(pi*d)*Math.cos(pi*d/2):0;
+  const ax=x+35,ay=y-85;
+  const hand=[ax+58+nearest.x*travel,ay+31.5-nearest.y*travel];
+  for(const s of [-1,1]){
+    const foot=[s*38,151-10*Math.max(0,s*Math.sin(angle))];
+    chain([x+s*17,y+10],foot,74,72,-s,23,body);
+    oval(foot[0]+s*5,foot[1]+4,19,8,'#203c53',body,3);
+  }
+  oval(x,y-1,28,21,'#244058',body,3);
+  const free=[x-87+19*Math.sin(angle),y-44+27*Math.cos(angle)];
+  chain([x-35,ay],free,51,49,-1,17,body);
+  oval(...free,10,12,body);
+  line([x,y-90],[x,y-102],19,'#41667b');
+  c.fillStyle=paint(x,y-58,39,body);c.beginPath();c.moveTo(x-37,y-78);
+  c.bezierCurveTo(x-43,y-105,x+43,y-105,x+37,y-78);
+  c.lineTo(x+22,y-21);c.quadraticCurveTo(x,y-9,x-22,y-21);c.closePath();c.fill();
+  oval(x,y-63,15,15,'#132e45','#e0faff8a',2);
+  c.beginPath();c.moveTo(x-10,y-63);for(const [p,q] of [[-5,0],[-2,-6],[2,6],[5,0],[10,0]])c.lineTo(x+p,y-63+q);
+  c.strokeStyle='#7cf8d9';c.lineWidth=2;c.stroke();
+  c.save();c.translate(x,y-124);c.rotate(.14*Math.cos(angle));
+  oval(0,0,27,28,paint(0,0,27,body));oval(0,2,24,15,'#0e2837');
+  for(const s of [-1,1])line([s*9,-2],[s*9,5],4.5,'#79ffe0');c.restore();
+  chain([ax,ay],hand,51,49.3,1,17,body);oval(...hand,10,10,body);
+  oval(...hand,13,13,null,'#ffce78',3);
+  if(!n)return;
+  const remain=phase==='idle' ? .58:n.time-t;
+  if(remain>1.05)return;
+  const a=hand,b=[a[0]+n.x*65,a[1]-n.y*65],col='#66f7d5';
+  c.save();c.translate(...a);c.rotate(Math.atan2(-n.y,n.x));
+  line([17,0],[43,0],3,col);const p=18+30*Math.min(1,Math.max(0,1-remain));
+  oval(p,0,4,4,'#fff');c.restore();
+  c.save();c.translate(...b);c.rotate(Math.atan2(-n.y,n.x));
+  oval(0,0,19+Math.max(0,remain)*23,19+Math.max(0,remain)*23,null,'#72edd67a',2);
+  oval(0,0,19,19,remain<.15?'#258782':'#0b1c32',col,2.6);
+  line([-8,0],[8,0],3.5,'white');line([1,-7],[8,0],3.5,'white');line([1,7],[8,0],3.5,'white');c.restore()
+}
+function frame(now){
+  const t=clock(),r=canvas.getBoundingClientRect(),pixel=Math.min(2,devicePixelRatio||1);
+  const width=Math.max(1,Math.round(r.width*pixel)),height=Math.max(1,Math.round(r.height*pixel));
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  const scale=Math.min(height/490,width/470);c.setTransform(scale,0,0,scale,width/2,height/2+14*scale);
+  const display=phase==='idle'?now/1200:Math.max(0,t);
+  if(phase==='play'){
+    const current=Math.floor(t/chart.beat);
+    if(lastBeat!==current){lastBeat=current;clickSound(false)}
+    while(index<chart.notes.length&&t>chart.notes[index].time+.3001)resolve(3,t);
+    if(t<0){$('feedback').style.color='#ffe098';$('feedback').textContent=Math.ceil(-t/chart.beat)}
+    else if(t>feedbackUntil)$('feedback').textContent='';
+    if(t>=chart.duration)pause(true)
+  }
+  paintStage(display,width/scale,height/scale+40);
+  dancer(phase==='idle'?-2+Math.sin(display)*.12:display,chart.notes[index]);
+  const left=Math.ceil(Math.max(0,chart.duration-Math.max(0,t)));
+  $('clock').textContent='0:'+String(left).padStart(2,'0');$('progress').style.width=Math.max(0,Math.min(100,100*t/chart.duration))+'%';
+  requestAnimationFrame(frame)
+}
+configure();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -10,7 +10,13 @@
 
 A single-hand rhythm game for Unity. Follow the highlighted wrist with a trackpad or a phone. The public build uses a procedural dancer, a metronome and reproducible charts. No external song library or model weights are required.
 
-## 快速开始
+## 直接试玩
+
+**[下载单文件试玩版 play.html](https://github.com/GavinQZhang/PulseLink-Dance/raw/refs/heads/main/play.html)**，保存到电脑后双击，用浏览器打开即可。也可以从源码包根目录打开同名文件。无需安装 Unity、Python 或插件。
+
+选择「初见」并点击开始。触控板单指划动、触屏滑动或按方向键都能玩。空格暂停，可换练习、重开或查看成绩。浏览器版以二维几何舞者演示同一组方向、时间窗和三档谱面。手机体感配对、三维舞台及活动消耗估算请使用 Unity 工程。
+
+## 运行 Unity 版
 
 1. 下载并解压 [仓库源码](https://github.com/GavinQZhang/PulseLink-Dance/archive/refs/heads/main.zip)，或用 Git 克隆。
 2. 安装 Python 3.10+，在根目录运行以下两条命令。只依赖标准库，练习音频和动作会写在本机的 `SongLibrary/`。
