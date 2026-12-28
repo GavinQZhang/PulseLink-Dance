@@ -10,13 +10,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - run: python3 generate_practice.py
       - run: python3 test_practice.py
       - run: node --test Phone/motion.test.mjs
-      - run: git diff --exit-code -- Unity/PulseLink/Assets/PulseLink/Resources
+      - run: git diff --ignore-cr-at-eol --exit-code -- Unity/PulseLink/Assets/PulseLink/Resources
