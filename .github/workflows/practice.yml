@@ -7,21 +7,16 @@ on:
 permissions:
   contents: read
 jobs:
-  import:
-    if: github.event_name == 'push' && github.actor == 'GavinQZhang' && github.repository == 'GavinQZhang/PulseLink-Dance' && github.event.before == '30c00cb3c5f1db81cc75e2ffea3dac0054e91a68'
+  test:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Expand the verified initial Unity tree once
-        run: |
-          echo '56b47fb95af6ec0c174f724980e34b49033dd18dabd39e27b4342d90c0433532  PulseLink-Source.zip' | sha256sum --check -
-          unzip -nq PulseLink-Source.zip
-          git add .gitignore Unity Phone Rebuild-Game.ps1 generate_practice.py test_practice.py
-          test "$(git diff --cached --name-only | wc -l)" -eq 331
-          git rm PulseLink-Source.zip
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Import reviewed Unity sources, local practice generator and phone controller'
-          git push origin HEAD:main
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 generate_practice.py
+      - run: python3 test_practice.py
+      - run: node --test Phone/motion.test.mjs
+      - run: git diff --exit-code -- Unity/PulseLink/Assets/PulseLink/Resources
