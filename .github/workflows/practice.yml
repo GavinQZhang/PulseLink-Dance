@@ -18,5 +18,5 @@ jobs:
           node-version: 24
       - run: python3 generate_practice.py
       - run: python3 test_practice.py
-      - run: node --test Phone/motion.test.mjs
+      - run: node --test Phone/motion.test.mjs play.test.mjs
       - run: git diff --ignore-cr-at-eol --exit-code -- Unity/PulseLink/Assets/PulseLink/Resources
