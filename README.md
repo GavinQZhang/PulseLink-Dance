@@ -1,4 +1,6 @@
-![PulseLink Dance](banner.svg)
+![《青花瓷》原版 Unity 实机截图，右下挥动提示与五连击](gameplay-cover.png)
+
+*原版《青花瓷》实机录像，第 50.90 秒。画面使用 Y-Bot，输入由程序模拟触控板。下方公开练习版使用几何舞者和节拍器。*
 
 # PulseLink Dance · 单手跟跳
 
@@ -8,9 +10,9 @@
 
 A single-hand rhythm game for Unity. Follow the highlighted wrist with a trackpad or a phone. The public build uses a procedural dancer, a metronome and reproducible charts. No external song library or model weights are required.
 
-## 五分钟上手
+## 快速开始
 
-1. 下载并解压 [仓库源码](https://github.com/GavinQZhang/PulseLink-Dance/archive/refs/heads/main.zip)，或用 Git 克隆。如果根目录中只有 `PulseLink-Source.zip` 和说明文件，先把内层源码包解压到同一目录。
+1. 下载并解压 [仓库源码](https://github.com/GavinQZhang/PulseLink-Dance/archive/refs/heads/main.zip)，或用 Git 克隆。
 2. 安装 Python 3.10+，在根目录运行以下两条命令。只依赖标准库，练习音频和动作会写在本机的 `SongLibrary/`。
    
    ```powershell
@@ -63,6 +65,14 @@ A single-hand rhythm game for Unity. Follow the highlighted wrist with a trackpa
 | [EdgeRig.cs](Unity/PulseLink/Assets/PulseLink/Runtime/EdgeRig.cs) | 几何舞者的骨链、比例和材质 |
 | [Phone](Phone) | 校准、姿态补偿、连接桥与测试 |
 | [开发说明](DEVELOPMENT.md) | 数据格式、调试和验证 |
+
+## 特别致谢 · EDGE
+
+感谢 **Jonathan Tseng、Rodrigo Castellon 和 C. Karen Liu** 开源 [EDGE](https://github.com/Stanford-TML/EDGE)。原版 PulseLink Dance 使用 EDGE 官方权重从音乐生成三维舞蹈，并基于项目提供的 Y-Bot 骨架与蒙皮在 Unity 中播放。我们从舞者的手腕轨迹提取屏幕方向，做成能用触控板和手机跟跳的谱面。封面展示的就是这条流程的实机效果。
+
+[论文《EDGE: Editable Dance Generation From Music》（CVPR 2023）](https://arxiv.org/abs/2211.10658) · [官方实现](https://github.com/Stanford-TML/EDGE) · [上游 MIT 许可](EDGE-MIT.txt)
+
+Thanks to the EDGE authors for sharing their music-to-dance research and implementation. The public practice scenes run locally without EDGE inference or checkpoints.
 
 ## 公开版范围
 
