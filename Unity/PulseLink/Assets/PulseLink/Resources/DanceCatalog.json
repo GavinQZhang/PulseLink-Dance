@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "tracks": [
+    {
+      "id": "pulse",
+      "title": "初见 · 四向",
+      "artist": "PulseLink",
+      "genre": "节拍练习",
+      "audio_file": "pulse/clock.wav",
+      "motion_file": "pulse/practice.edg",
+      "duration": 32.0,
+      "bpm": 90,
+      "songDifficulty": 0,
+      "stageStyle": 0,
+      "counts": [
+        6,
+        11,
+        22
+      ],
+      "sparse": false
+    },
+    {
+      "id": "orbit",
+      "title": "环游 · 八向",
+      "artist": "PulseLink",
+      "genre": "节拍练习",
+      "audio_file": "orbit/clock.wav",
+      "motion_file": "orbit/practice.edg",
+      "duration": 28.8,
+      "bpm": 100,
+      "songDifficulty": 1,
+      "stageStyle": 1,
+      "counts": [
+        6,
+        11,
+        22
+      ],
+      "sparse": false
+    },
+    {
+      "id": "prism",
+      "title": "棱镜 · 交错",
+      "artist": "PulseLink",
+      "genre": "节拍练习",
+      "audio_file": "prism/clock.wav",
+      "motion_file": "prism/practice.edg",
+      "duration": 24.0,
+      "bpm": 120,
+      "songDifficulty": 2,
+      "stageStyle": 2,
+      "counts": [
+        6,
+        11,
+        22
+      ],
+      "sparse": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PulseLink.Editor",
+  "rootNamespace": "PulseLink.UnityEditor",
+  "references": ["PulseLink.Core", "PulseLink.Runtime", "PulseLink.UI"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

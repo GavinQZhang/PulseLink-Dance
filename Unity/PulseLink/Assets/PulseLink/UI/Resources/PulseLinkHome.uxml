@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/PulseLink/UI/Resources/PulseLinkStyles.uss?fileID=7433441132597879392&amp;guid=f134baface0891445b0e9a5843f9b6a8&amp;type=3#PulseLinkStyles"/>
+    <ui:VisualElement name="PulseLinkRoot" class="shell home-full-bleed">
+        <ui:VisualElement name="Header" class="header"/>
+        <ui:VisualElement name="Content" class="content grow">
+            <ui:VisualElement name="HomePage" class="home grow">
+                <ui:VisualElement name="Hero" class="home-hero grow">
+                    <ui:VisualElement name="HomeMotionLayer" class="home-motion" picking-mode="Ignore"/>
+                    <ui:VisualElement name="HomeToolbar" class="row home-toolbar">
+                        <ui:Button name="Shop" text="商店" class="quiet home-tool"/>
+                        <ui:Label name="CurrencyLabel" text="节拍币 —" picking-mode="Ignore" class="muted currency"/>
+                        <ui:VisualElement class="grow" picking-mode="Ignore"/>
+                        <ui:Label name="ConnectedCount" text="0 / 2 台设备已连接" picking-mode="Ignore" class="connection-pill home-connection"/>
+                        <ui:Button name="NavSettings" text="设置" class="quiet home-tool"/>
+                        <ui:Button name="ExitGame" text="退出" class="quiet home-tool"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="HomeCenter" class="home-center" picking-mode="Ignore">
+                        <ui:Label name="HeroTitle" text="PulseLink" picking-mode="Ignore" class="hero-title home-title"/>
+                        <ui:VisualElement class="home-title-rule" picking-mode="Ignore"/>
+                        <ui:VisualElement name="HomeModes" class="row home-menu-row">
+                            <ui:Button name="SingleMode" text="单人模式" class="primary grow home-mode-button"/>
+                            <ui:Button name="DualMode" text="双人模式" class="secondary grow home-mode-button"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="HomeLibraryAndLink" class="row home-menu-row">
+                            <ui:Button name="NavLibrary" text="曲库" class="quiet grow home-quick-button"/>
+                            <ui:Button name="NavConnection" text="连接设备" class="quiet grow home-quick-button"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="HomeQuickActions" class="row home-menu-row">
+                            <ui:Button name="InputMode" text="切换输入" class="quiet grow home-quick-button"/>
+                            <ui:Button name="TutorialButton" text="新手教程" class="quiet grow home-quick-button"/>
+                        </ui:VisualElement>
+                        <ui:Label name="InputModeLabel" text="键盘模式 · 单人可用，无需手机" picking-mode="Ignore" class="mode-hint muted home-input-hint"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="Status" picking-mode="Ignore" class="status"/>
+    </ui:VisualElement>
+</ui:UXML>

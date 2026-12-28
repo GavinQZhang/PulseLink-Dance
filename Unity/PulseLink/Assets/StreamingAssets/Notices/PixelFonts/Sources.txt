@@ -1,0 +1,2 @@
+Pixelify Sans (static Bold): https://github.com/googlefonts/Pixelify-Sans/blob/main/fonts/ttf/PixelifySans-Bold.ttf
+Fusion Pixel 12 px proportional Simplified Chinese v2026.11.10: https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10

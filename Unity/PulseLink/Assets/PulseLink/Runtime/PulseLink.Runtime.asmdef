@@ -1,0 +1,6 @@
+{
+  "name": "PulseLink.Runtime",
+  "rootNamespace": "PulseLink.UnityRuntime",
+  "references": ["PulseLink.Core", "PulseLink.UI"],
+  "autoReferenced": true
+}

@@ -1,0 +1,368 @@
+
+.shell {
+    flex-grow: 1;
+    min-height: 0;
+    background-color: #080e1d;
+    color: #f1f6ff;
+    padding: 0 24px 12px 24px;
+    font-size: 17px;
+    -unity-font-definition: resource("Fonts/FusionPixelUI");
+}
+.shell.home-full-bleed { padding: 0; background-color: #05070b; }
+/* Notices still appear, but do not reserve a strip below the animated canvas. */
+.home-full-bleed .status { position: absolute; left: 18px; right: 18px; bottom: 5px; margin-top: 0; }
+.grow { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; }
+.row { flex-direction: row; align-items: center; }
+.wrap { white-space: normal; }
+.muted { color: #a2b4d3; }
+.small { font-size: 13px; }
+.header { height: 70px; flex-shrink: 0; }
+.content { min-height: 0; }
+Button {
+    border-width: 1px;
+    border-color: #2a4267;
+    border-radius: 9px;
+    margin: 0;
+    padding: 9px 15px;
+    background-color: #162542;
+    color: #edf4ff;
+    min-height: 38px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+Button:hover { background-color: #21395f; border-color: #6a9cca; }
+Button:focus { border-color: #58ede3; }
+Button:disabled { opacity: 0.42; }
+Button.brand {
+    color: #eef7ff;
+    background-color: #080e1d;
+    border-color: #080e1d;
+    padding-left: 0;
+    margin-left: 0;
+    font-size: 28px;
+    -unity-font-style: bold;
+}
+.quiet { background-color: #101b30; border-color: #203351; }
+.secondary { background-color: #162844; border-color: #355376; }
+.primary {
+    background-color: #65f1dd;
+    border-color: #b2fff1;
+    color: #052330;
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+.primary:hover { background-color: #a0fff0; border-color: #c0fff7; }
+.danger { background-color: #562539; border-color: #b35876; }
+.hero, .library, .stage, .result {
+    background-color: #0f1a30;
+    border-color: #263f64;
+    border-width: 1px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.hero-art, .hero-shade, .stage-image { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hero-shade { background-color: rgba(7, 14, 32, 0.15); }
+.currency { font-size: 14px; }
+.hero-title { font-size: 82px; color: #f1f7ff; -unity-font-style: bold; }
+.hero-description { color: #b9cce7; white-space: normal; }
+.home-mode-button { min-height: 57px; font-size: 19px; }
+.dialog-actions Button, .result-actions Button { margin-left: 9px; }
+.mode-hint { white-space: normal; }
+.home-quick-button { min-height: 41px; }
+.home-hero {
+    background-color: #05070b;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+}
+.home-motion { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+.home-particle { left: 0; top: 0; border-radius: 8px; }
+.home-flying-note { left: 0; top: 0; background-size: contain; background-repeat: no-repeat; }
+.home-toolbar { position: absolute; top: 14px; left: 16px; right: 16px; }
+.home-toolbar > Button { margin-left: 8px; }
+.home-toolbar #Shop { margin-left: 0; margin-right: 10px; }
+.home-coin { width: 34px; height: 34px; margin-right: 8px; flex-shrink: 0; }
+.home-connection { margin-right: 6px; white-space: nowrap; }
+.home-center { width: 64%; max-width: 650px; min-width: 350px; align-items: stretch; }
+.home-title { -unity-text-align: middle-center; -unity-font-style: bold; color: #f5f5f9; }
+.home-title-rule { width: 62px; height: 2px; align-self: center; background-color: #79e5d9; margin: 2px 0 36px 0; }
+.home-menu-row { margin-bottom: 11px; }
+.home-menu-row > Button { margin-left: 5px; margin-right: 5px; }
+.home-menu-row > Button.quiet { background-color: #111923; border-color: #283b4b; }
+.home-menu-row > Button.quiet:hover { background-color: #202f3d; border-color: #629b9e; }
+.home-input-hint { -unity-text-align: middle-center; margin-top: 12px; }
+Button.art-icon-button { width: 46px; height: 44px; min-height: 44px; padding: 8px; flex-shrink: 0; align-items: center; justify-content: center; }
+Button.art-icon-only, Button.art-icon-only:hover, Button.art-icon-only:focus, Button.art-icon-only:active {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+Button.art-icon-only .art-button-image { opacity: 0.86; }
+Button.art-icon-only:hover .art-button-image, Button.art-icon-only:focus .art-button-image { scale: 1.14; opacity: 1; }
+Button.art-icon-only:active .art-button-image { scale: 0.92; }
+.art-button-image { width: 25px; height: 25px; }
+#Shop .art-button-image { width: 32px; height: 32px; }
+#Shop.art-icon-button { width: 53px; }
+Button.art-icon-caption { width: auto; min-width: 93px; flex-direction: row; padding: 6px 12px; }
+.art-button-caption { margin-left: 6px; }
+.short .home-title-rule { margin-bottom: 17px; }
+.short .home-menu-row { margin-bottom: 7px; }
+.track-name, .round-title, .player-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.current-song { font-size: 19px; -unity-font-style: bold; }
+.connection-pill, .mode-chip {
+    background-color: #113843;
+    color: #82f7e4;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+.library { padding: 20px; }
+.library-head { flex-shrink: 0; margin-bottom: 18px; }
+.library-head Button { margin-left: 8px; }
+.page-title { font-size: 34px; -unity-font-style: bold; }
+.library-body { align-items: stretch; }
+.table {
+    background-color: #0b1326;
+    border-width: 1px;
+    border-color: #22395a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.song-tools { padding: 12px; flex-shrink: 0; }
+.filter { margin-right: 6px; min-width: 61px; }
+.filter.active, .secondary.active { background-color: #154557; border-color: #65eadf; color: #9bf9eb; }
+.song-search { width: 225px; margin: 0; }
+.song-search .unity-base-text-field__input, .bpm-field .unity-base-text-field__input, .unity-popup-field__input {
+    background-color: #142440;
+    color: #f1f6ff;
+    border-color: #355376;
+    border-radius: 7px;
+    padding-left: 8px;
+    min-height: 32px;
+}
+.columns { padding: 5px 15px; background-color: #12203a; color: #a2b4d3; font-size: 13px; flex-shrink: 0; }
+.duration-col { width: 80px; -unity-text-align: middle-center; }
+.action-col { width: 119px; justify-content: flex-start; -unity-text-align: middle-center; flex-shrink: 0; }
+.song-row { min-height: 58px; border-bottom-width: 1px; border-color: #1b2e4a; }
+.song-row.active { background-color: #163953; }
+.track-button { background-color: rgba(0, 0, 0, 0); border-color: rgba(0, 0, 0, 0); padding: 6px 12px; min-height: 55px; }
+.track-button:hover { background-color: #192e49; border-color: #34587d; }
+.cover { width: 42px; height: 38px; border-radius: 5px; margin-right: 12px; flex-shrink: 0; }
+.track-name { -unity-text-align: middle-left; }
+.icon-button { padding: 5px 9px; min-width: 37px; margin-right: 6px; }
+.favorite { font-size: 20px; color: #afc3e4; background-color: #13243d; }
+.favorite.active { color: #78f8e5; }
+.remove { min-width: 54px; padding: 5px 8px; font-size: 13px; }
+.empty { margin: 20px; }
+.selection { width: 295px; flex-shrink: 0; margin-left: 15px; padding: 17px; background-color: #162640; border-radius: 10px; }
+.selection-title { font-size: 23px; -unity-font-style: bold; margin: 9px 0; }
+.difficulties { margin-top: 22px; }
+.difficulties Button { padding-left: 4px; padding-right: 4px; margin-right: 4px; }
+
+.game { padding-top: 12px; }
+.game-header { min-height: 56px; flex-shrink: 0; margin-bottom: 7px; }
+.time { margin-left: 14px; color: #a7c0de; font-size: 19px; }
+.round-title { max-width: 40%; margin-right: 16px; color: #bed0ec; }
+.split { align-items: stretch; }
+.stage-1 { margin-left: 10px; }
+.player-hud { padding: 9px 15px; flex-shrink: 0; background-color: #112039; }
+.player-name { color: #b0e4ff; font-size: 16px; }
+.score { font-size: 29px; margin: 0 14px 0 7px; color: #eff6ff; -unity-font-style: bold; }
+.combo { color: #70f5e1; font-size: 15px; }
+.viewport { overflow: hidden; background-color: #0a1428; }
+.hit { position: absolute; left: 0; right: 0; top: 55%; -unity-text-align: middle-center; font-size: 28px; color: #a1fff0; -unity-font-style: bold; }
+.hit-miss { color: #ff9cae; }
+.hit-good { color: #c8d6e8; }
+.combo-milestone {
+    position: absolute;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    font-size: 29px;
+    color: #fff3b8;
+    -unity-text-outline-color: #171125;
+    -unity-text-outline-width: 1px;
+}
+.legend { justify-content: center; background-color: #101d34; min-height: 36px; flex-shrink: 0; }
+.legend-item { margin: 0 10px; font-size: 13px; }
+.lane-0 { color: #ffd096; }
+.lane-1 { color: #d5b0ff; }
+.lane-2 { color: #9cc8ff; }
+.lane-3 { color: #7af5f2; }
+.progress { height: 8px; margin: 10px 0 0 0; flex-shrink: 0; background-color: #203453; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background-color: #65f1dd; border-radius: 4px; }
+.result { justify-content: center; align-items: center; padding: 30px; margin-top: 16px; }
+.result-cards { width: 76%; max-width: 920px; align-items: stretch; margin: 24px 0; }
+.result-card { background-color: #152843; border-color: #2e567a; border-width: 1px; border-radius: 10px; padding: 18px; margin: 0 5px; }
+.result-score { font-size: 44px; color: #8af7e8; -unity-font-style: bold; }
+.result-metrics { margin-top: 4px; flex-shrink: 0; }
+.result-metric-row { align-items: stretch; margin: 0 -3px; }
+.result-metric {
+    background-color: #0c192b;
+    border-radius: 6px;
+    margin: 0 3px 6px 3px;
+    padding: 5px 2px;
+    align-items: center;
+}
+.result-metric-caption { font-size: 22px; color: #d2e3f6; margin: 0; padding: 0; }
+.result-metric-number { font-size: 34px; color: #eff9ff; margin: 0; padding: 0; }
+.result-grade-row .result-metric-caption { font-size: 21px; }
+.result-grade-row .result-metric-number { font-size: 30px; }
+.result-grade-0 .result-metric-caption { color: #89ffdf; }
+.result-grade-1 .result-metric-caption { color: #addeff; }
+.result-grade-2 .result-metric-caption { color: #ffd78e; }
+.result-grade-3 .result-metric-caption { color: #ffafc1; }
+.solo-result-feedback { margin-bottom: 7px; }
+.solo-result-score { font-size: 56px; }
+.solo-result-progress { height: 12px; margin-top: 1px; border-radius: 6px; }
+.solo-result-progress-fill { background-color: #79e5d9; border-radius: 6px; }
+.solo-result-scale { height: 22px; flex-shrink: 0; }
+.solo-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background-color: #9aaec4; }
+.solo-mark-lit { background-color: #102e3b; }
+.solo-mark-label { position: absolute; width: 40px; margin-left: -20px; -unity-text-align: middle-center; font-size: 12px; color: #aec2dc; }
+.solo-result-percent { color: #c1e3e1; }
+.solo-award-space { min-height: 88px; margin-top: 8px; }
+.solo-result-confetti { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.solo-confetti-piece { position: absolute; left: 0; top: 0; border-radius: 1px; }
+.solo-result-award { flex-direction: row; align-items: center; min-height: 78px; padding-left: 6px; }
+.solo-result-trophy-icon { width: 70px; height: 70px; margin-right: 14px; }
+.solo-result-award-text { font-size: 20px; -unity-font-style: bold; }
+.tier-gold { color: #ffd068; }
+.tier-silver { color: #d3e2f2; }
+.tier-bronze { color: #e4a775; }
+.tier-none { color: #a2b4d3; }
+.short .solo-result-score { font-size: 44px; }
+.short .solo-result-award { min-height: 61px; }
+.short .solo-award-space { min-height: 66px; }
+.short .solo-result-trophy-icon { width: 52px; height: 52px; }
+.result-actions { margin-top: 20px; justify-content: center; }
+.status { min-height: 25px; margin-top: 8px; flex-shrink: 0; color: #a9bdd9; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.modal {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(3, 8, 20, 0.77);
+}
+.countdown-modal { background-color: rgba(3, 8, 20, 0.26); }
+.dialog {
+    width: 790px;
+    max-width: 91%;
+    max-height: 94%;
+    background-color: #111d34;
+    border-color: #406487;
+    border-width: 1px;
+    border-radius: 13px;
+    padding: 23px;
+}
+.small-dialog { width: 485px; }
+.settings-dialog { width: 680px; }
+.dialog-heading { margin-bottom: 15px; flex-shrink: 0; }
+.section-title { font-size: 23px; -unity-font-style: bold; }
+.dialog-actions { margin-top: 16px; justify-content: flex-end; flex-shrink: 0; }
+.input-choices { margin-top: 20px; }
+.input-choice { min-height: 92px; align-items: flex-start; justify-content: center; }
+.input-choice { margin-right: 7px; }
+.tutorial-cards { margin-top: 18px; align-items: stretch; }
+.tutorial-card { background-color: #142440; border-width: 1px; border-color: #304f72; border-radius: 9px; padding: 12px; margin: 0 4px; }
+.tutorial-card.practiced { border-color: #73f2db; background-color: #154349; }
+.tutorial-symbol { font-size: 35px; -unity-font-style: bold; }
+.tutorial-command { margin: 10px 0 4px 0; color: #edf4ff; }
+.connection-body { align-items: stretch; }
+.instructions { padding-right: 18px; }
+.pair-network { margin: 6px 0; }
+.pair-qr { width: 213px; height: 213px; margin: 2px 0; flex-shrink: 0; }
+.short .pair-qr { width: 178px; height: 178px; }
+.instructions .address { margin-top: 5px; }
+.instructions .pin { font-size: 24px; margin: 4px 0 6px 0; }
+.address { margin-top: 14px; color: #d7eaff; }
+.pin { color: #78ffea; font-size: 30px; margin: 8px 0 14px 0; -unity-font-style: bold; }
+.device-card { border-radius: 9px; background-color: #152741; margin-bottom: 8px; padding: 10px; }
+.device-card Button { min-height: 32px; margin-top: 8px; align-self: flex-start; padding: 3px 10px; }
+.device-state { color: #a2b4d3; font-size: 13px; }
+.device-state.online { color: #86f8dd; }
+.calibration-progress { height: 5px; min-height: 5px; margin-top: 6px; }
+.calibration-info { margin-top: 13px; color: #8df4e4; }
+.phone-choice, .pause-action { margin-top: 8px; }
+.settings-scroll { flex-shrink: 1; min-height: 0; }
+.setting-row { min-height: 38px; flex-shrink: 0; padding-right: 8px; }
+.setting-name { width: 144px; flex-shrink: 0; }
+.setting-value { width: 72px; -unity-text-align: middle-right; }
+.bpm-field { width: 108px; margin-right: 8px; }
+.countdown-dialog { align-items: center; width: 225px; padding: 12px 12px 20px 12px; }
+.countdown-number { font-size: 75px; color: #9dffef; -unity-font-style: bold; }
+.compact .hero-title { font-size: 62px; }
+.compact .song-search { width: 165px; }
+.compact .selection { width: 237px; padding: 12px; }
+.short .hero-title { font-size: 59px; }
+.short .header { height: 54px; }
+.short .setting-row { min-height: 34px; }
+.short .dialog { padding: 16px; }
+.short .dialog-heading { margin-bottom: 8px; }
+
+/* Fusion Pixel covers all in-game UI, including user-entered text. Noto is only a glyph fallback. */
+.shell Label, .shell Button, .shell TextField, .shell IntegerField, .shell DropdownField,
+.shell .unity-text-element, .shell .unity-text-field__input, .shell .unity-integer-field__input,
+.unity-base-dropdown, .unity-base-dropdown Label, .unity-base-dropdown .unity-text-element {
+    -unity-font-definition: resource("Fonts/FusionPixelUI");
+    -unity-font-style: normal;
+}
+.shell .hero-title, .shell .score, .shell .result-score, .shell .countdown-number, .shell .combo-milestone,
+.shell .hit, .shell .pixel-en, .shell .solo-mark-label, .shell .pin {
+    -unity-font-definition: resource("Fonts/PixelifyUI");
+    -unity-font-style: normal;
+}
+.home-mode-button { font-size: 24px; }
+.home-quick-button, .result-actions Button { font-size: 18px; }
+Button.dialog-close, Button.favorite { min-width: 44px; min-height: 44px; }
+Button.dialog-close .art-button-image { width: 25px; height: 25px; }
+Button.favorite { margin-right: 6px; padding: 5px; }
+Button.favorite .art-button-image { width: 31px; height: 31px; }
+Button.favorite.active .art-button-image { opacity: 1; }
+Button.dialog-close:focus, Button.favorite:focus { border-color: #77f4e2; border-width: 1px; }
+
+.duel-outcome { height: 41px; min-height: 41px; -unity-text-align: middle-center; color: #ffdb86; font-size: 28px; }
+.duel-result { padding: 16px 20px; }
+.duel-result .result-cards { width: 98%; max-width: 1160px; margin-top: 7px; margin-bottom: 9px; }
+.duel-result .result-card { overflow: hidden; padding: 8px 16px; }
+.duel-result .result-card > .section-title { -unity-text-align: middle-center; font-size: 27px; }
+.duel-result .solo-result-score { -unity-text-align: middle-center; }
+.duel-result .solo-result-scale { height: 27px; }
+.duel-result .solo-mark-label { font-size: 22px; width: 60px; margin-left: -30px; }
+.duel-result .solo-result-percent { font-size: 20px; }
+.duel-result .solo-result-award-text { font-size: 24px; }
+.duel-result .solo-result-award { min-height: 56px; }
+.duel-result .solo-award-space { min-height: 59px; margin-top: 3px; }
+.duel-result .solo-result-trophy-icon { width: 52px; height: 52px; }
+.duel-result .result-actions { margin-top: 12px; }
+.duel-result .duel-winner { border-color: #dcaa52; background-color: #1b2a44; }
+.duel-crown-stage { display: none; }
+.duel-result .duel-crown-stage { display: flex; height: 58px; flex-shrink: 0; justify-content: flex-end; align-items: center; }
+.duel-crown { width: 79px; height: 58px; }
+.short .duel-result .duel-crown-stage { height: 45px; }
+.short .duel-result .duel-crown { width: 63px; height: 45px; }
+.short .duel-result .result-actions { margin-top: 10px; }
+
+.dance-instruction { position:absolute; top:12px; left:15px; right:15px; -unity-text-align:middle-center; color:#c5eee5; font-size:19px; -unity-text-outline-width:1px; -unity-text-outline-color:#06101e; }
+.dance-feedback { position:absolute; top:24%; left:15px; right:15px; -unity-text-align:middle-center; font-size:35px; -unity-text-outline-width:2px; -unity-text-outline-color:#06101e; }
+#DanceGenreFilter,#DanceSongDifficultyFilter { min-height:34px; margin-right:12px; }
+#DanceSimpleEffects { margin-bottom:14px; }
+
+.calorie-hud { color:#ffdc8a; font-size:16px; margin-right:22px; }
+.calorie-result { font-size:20px; color:#8cf1da; margin:10px 0; -unity-text-align:middle-center; }
+.calorie-settings { padding:12px; margin:0 0 18px 0; border-radius:9px; background-color:#142a3d; }
+#BodyWeightKg,#CalorieEffort { margin-top:9px; min-height:34px; }
+
+.calorie-settings .unity-base-text-field__input { background-color:#142440; color:#f1f6ff; border-color:#355376; border-radius:7px; padding-left:8px; min-height:32px; }
+#PhoneVersionChoices { margin-bottom:14px; }
+#PhoneVersionChoices > Button { margin-right:8px; }
+
+.avatar-swatch { margin:7px 7px 7px 0; min-width:65px; min-height:38px; }
+#AvatarAppearance SliderInt { margin-top:5px; }
+#OpenAvatarColors { margin-top:10px; }

@@ -1,0 +1,25 @@
+{
+  "songs": [
+    {
+      "id": "eaa421d018adaf847b475eba",
+      "title": "Neon Steps",
+      "resourcePath": "Songs/Neon Steps",
+      "audioPath": "",
+      "duration": 48
+    },
+    {
+      "id": "a356dfe90879fcdd6a53cb4b",
+      "title": "Ocean Circuit",
+      "resourcePath": "Songs/Ocean Circuit",
+      "audioPath": "",
+      "duration": 50
+    },
+    {
+      "id": "3e1f504dae3cf3f3fb82d83b",
+      "title": "Solar Rush",
+      "resourcePath": "Songs/Solar Rush",
+      "audioPath": "",
+      "duration": 40
+    }
+  ]
+}

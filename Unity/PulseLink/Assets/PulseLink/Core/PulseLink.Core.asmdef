@@ -1,0 +1,8 @@
+{
+  "name": "PulseLink.Core",
+  "rootNamespace": "PulseLink.Core",
+  "references": [],
+  "autoReferenced": true,
+  "overrideReferences": false,
+  "noEngineReferences": false
+}

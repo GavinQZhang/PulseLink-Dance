@@ -1,0 +1,111 @@
+{
+  "schema": 2,
+  "difficulty": 1,
+  "wrist": 20,
+  "frames": 720,
+  "fps": 30,
+  "song": "prism",
+  "camera": "orthographic-root-xz-v1",
+  "motionHash": "aaa8c487be4e196b035677b1d44c4b04c7a0bfdbeddbb64514ecb6a8c8e56d97",
+  "notes": [
+    {
+      "time": 2.0,
+      "start": 1.84,
+      "end": 2.16,
+      "x": 1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 4.0,
+      "start": 3.84,
+      "end": 4.16,
+      "x": -0.0,
+      "y": -1.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 6.0,
+      "start": 5.84,
+      "end": 6.16,
+      "x": -1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 8.0,
+      "start": 7.84,
+      "end": 8.16,
+      "x": 0.0,
+      "y": 1.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 10.0,
+      "start": 9.84,
+      "end": 10.16,
+      "x": 1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 12.0,
+      "start": 11.84,
+      "end": 12.16,
+      "x": -0.0,
+      "y": -1.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 14.0,
+      "start": 13.84,
+      "end": 14.16,
+      "x": -1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 16.0,
+      "start": 15.84,
+      "end": 16.16,
+      "x": 0.0,
+      "y": 1.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 18.0,
+      "start": 17.84,
+      "end": 18.16,
+      "x": 1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 20.0,
+      "start": 19.84,
+      "end": 20.16,
+      "x": -0.0,
+      "y": -1.0,
+      "speed": 1.45,
+      "clarity": 1
+    },
+    {
+      "time": 22.0,
+      "start": 21.84,
+      "end": 22.16,
+      "x": -1.0,
+      "y": 0.0,
+      "speed": 1.45,
+      "clarity": 1
+    }
+  ]
+}
